@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Project Pulse</h1>
+    </header>
+
+    <main id="dashboard" class="dashboard" aria-live="polite" aria-busy="true">
+      <p id="dashboard-status" class="loading-state">Loading projects...</p>
+    </main>
+
+    <script>
+      const dashboard = document.getElementById("dashboard");
+      const statusMessage = document.getElementById("dashboard-status");
+
+      function createProjectCard(project) {
+        const card = document.createElement("article");
+        card.className = "project-card";
+
+        const header = document.createElement("header");
+        header.className = "project-card__header";
+
+        const title = document.createElement("h2");
+        title.className = "project-card__title";
+        title.textContent = project.name || "Untitled project";
+
+        const owner = document.createElement("p");
+        owner.className = "project-card__owner";
+        owner.textContent = `Owner: ${project.owner || "Unassigned"}`;
+
+        header.append(title, owner);
+
+        const status = document.createElement("p");
+        status.className = "status-badge";
+        status.setAttribute("data-status", project.status || "");
+        status.textContent = project.status || "Unknown";
+
+        const priority = document.createElement("p");
+        priority.className = "priority";
+        priority.setAttribute("data-priority", project.priority || "");
+        priority.textContent = project.priority || "Unknown";
+
+        const activity = document.createElement("section");
+        activity.className = "project-card__activity";
+
+        const activityHeading = document.createElement("h3");
+        activityHeading.textContent = "Recent activity";
+
+        const activityText = document.createElement("p");
+        activityText.textContent = project.recentActivity || "No recent activity";
+
+        activity.append(activityHeading, activityText);
+
+        const footer = document.createElement("footer");
+        footer.className = "project-card__footer";
+        footer.append(status, priority);
+
+        card.append(header, activity, footer);
+        return card;
+      }
+
+      async function loadProjects() {
+        try {
+          const response = await fetch("project-data.json");
+          if (!response.ok) {
+            throw new Error(`Could not load project data (${response.status})`);
+          }
+
+          const data = await response.json();
+          if (!data || !Array.isArray(data.projects)) {
+            throw new Error("Project data must contain a top-level projects array");
+          }
+
+          dashboard.replaceChildren();
+
+          if (data.projects.length === 0) {
+            const emptyState = document.createElement("p");
+            emptyState.className = "empty-state";
+            emptyState.textContent = "No projects are available.";
+            dashboard.append(emptyState);
+          } else {
+            const fragment = document.createDocumentFragment();
+            data.projects.forEach((project) => {
+              fragment.append(createProjectCard(project));
+            });
+            dashboard.append(fragment);
+          }
+        } catch (error) {
+          dashboard.replaceChildren();
+          const errorState = document.createElement("p");
+          errorState.className = "error-state";
+          errorState.setAttribute("role", "alert");
+          errorState.textContent = `Unable to load projects. ${error.message}`;
+          dashboard.append(errorState);
+        } finally {
+          dashboard.setAttribute("aria-busy", "false");
+        }
+      }
+
+      loadProjects();
+    </script>
+  </body>
+</html>

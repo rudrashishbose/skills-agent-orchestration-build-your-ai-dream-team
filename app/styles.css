@@ -1,0 +1,474 @@
+:root {
+  color-scheme: light;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --page: #f3f5f7;
+  --surface: #ffffff;
+  --surface-subtle: #f7f8fa;
+  --ink: #182332;
+  --ink-soft: #536173;
+  --ink-muted: #6b7787;
+  --line: #dce2e9;
+  --line-strong: #cbd4df;
+  --accent: #315d83;
+  --accent-soft: #eaf1f7;
+  --shadow-card: 0 2px 6px rgb(22 37 55 / 5%), 0 12px 30px rgb(22 37 55 / 6%);
+  --shadow-card-hover: 0 6px 12px rgb(22 37 55 / 7%), 0 18px 38px rgb(22 37 55 / 10%);
+
+  --status-active-ink: #176345;
+  --status-active-bg: #e8f4ee;
+  --status-active-line: #b6dcc8;
+  --status-risk-ink: #854b11;
+  --status-risk-bg: #fff3df;
+  --status-risk-line: #efd19e;
+  --status-planning-ink: #315c83;
+  --status-planning-bg: #eaf1f8;
+  --status-planning-line: #c4d6e8;
+  --status-complete-ink: #4a5665;
+  --status-complete-bg: #edf0f3;
+  --status-complete-line: #d3dae2;
+
+  --priority-high-ink: #873d37;
+  --priority-high-bg: #fbefed;
+  --priority-high-line: #e9c2bd;
+  --priority-medium-ink: #80500f;
+  --priority-medium-bg: #fff5e3;
+  --priority-medium-line: #eed8ae;
+  --priority-low-ink: #3e586c;
+  --priority-low-bg: #edf3f7;
+  --priority-low-line: #cad9e4;
+
+  background: var(--page);
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--page);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgb(226 234 241 / 65%), transparent 34rem),
+    var(--page);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: #20486b;
+}
+
+:focus-visible {
+  outline: 3px solid #3978ad;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #d5e5f2;
+  color: #142638;
+}
+
+/*
+ * Main layout
+ * Use .project-grid / .projects-grid / .project-list on an optional card
+ * wrapper, or place .project-card elements directly inside .dashboard.
+ */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-content: start;
+  gap: 1.15rem;
+  width: min(100% - 3rem, 76rem);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 5vw, 4.25rem);
+}
+
+.dashboard > :not(.project-card) {
+  grid-column: 1 / -1;
+}
+
+.dashboard h1,
+.dashboard__title,
+.page-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 720;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.dashboard h2,
+.dashboard__subtitle,
+.page-subtitle {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  font-weight: 450;
+  line-height: 1.6;
+}
+
+.dashboard__header,
+.page-header {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: 0.7rem;
+}
+
+.page-header {
+  width: min(100% - 3rem, 76rem);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 5vw, 3.25rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dashboard__eyebrow,
+.page-eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.project-grid,
+.projects-grid,
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: stretch;
+  gap: 1.15rem;
+  width: 100%;
+}
+
+/* Project cards */
+.project-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: clamp(1.15rem, 2.5vw, 1.55rem);
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.project-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.project-card:focus-within {
+  border-color: #83a8c8;
+  box-shadow: 0 0 0 3px rgb(57 120 173 / 15%), var(--shadow-card);
+}
+
+.project-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.project-card__title {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.project-card__owner {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.project-card__owner strong,
+.project-card__owner b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.project-card__activity {
+  flex: 1 0 auto;
+  margin: 0;
+  color: #354456;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.project-card__activity-label,
+.project-card__meta-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 720;
+  letter-spacing: 0.075em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.project-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Badges are always readable without depending on their color alone. */
+.status-badge,
+[data-status] {
+  --badge-ink: var(--status-complete-ink);
+  --badge-bg: var(--status-complete-bg);
+  --badge-line: var(--status-complete-line);
+
+  display: inline-flex;
+  min-height: 1.7rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.62rem;
+  border: 1px solid var(--badge-line);
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-ink);
+  font-size: 0.75rem;
+  font-weight: 680;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.status-badge::before,
+[data-status]::before {
+  width: 0.42rem;
+  height: 0.42rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.status-badge--active,
+[data-status="active" i],
+[data-status="in progress" i] {
+  --badge-ink: var(--status-active-ink);
+  --badge-bg: var(--status-active-bg);
+  --badge-line: var(--status-active-line);
+}
+
+.status-badge--at-risk,
+.status-badge--risk,
+[data-status="at risk" i],
+[data-status="at-risk" i],
+[data-status="risk" i],
+[data-status="blocked" i] {
+  --badge-ink: var(--status-risk-ink);
+  --badge-bg: var(--status-risk-bg);
+  --badge-line: var(--status-risk-line);
+}
+
+.status-badge--planning,
+[data-status="planning" i] {
+  --badge-ink: var(--status-planning-ink);
+  --badge-bg: var(--status-planning-bg);
+  --badge-line: var(--status-planning-line);
+}
+
+.status-badge--complete,
+.status-badge--completed,
+[data-status="complete" i],
+[data-status="completed" i] {
+  --badge-ink: var(--status-complete-ink);
+  --badge-bg: var(--status-complete-bg);
+  --badge-line: var(--status-complete-line);
+}
+
+/* Priority is a separate, consistently placed label on the card footer. */
+.priority,
+[data-priority] {
+  --priority-ink: var(--priority-medium-ink);
+  --priority-bg: var(--priority-medium-bg);
+  --priority-line: var(--priority-medium-line);
+
+  display: inline-flex;
+  min-height: 1.7rem;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.2rem 0.62rem;
+  border: 1px solid var(--priority-line);
+  border-radius: 0.45rem;
+  background: var(--priority-bg);
+  color: var(--priority-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.priority::before,
+[data-priority]::before {
+  content: "Priority";
+  font-size: 0.64rem;
+  font-weight: 650;
+  letter-spacing: 0.015em;
+  opacity: 0.82;
+}
+
+.priority--high,
+[data-priority="high" i],
+[data-priority="urgent" i] {
+  --priority-ink: var(--priority-high-ink);
+  --priority-bg: var(--priority-high-bg);
+  --priority-line: var(--priority-high-line);
+}
+
+.priority--medium,
+[data-priority="medium" i],
+[data-priority="normal" i] {
+  --priority-ink: var(--priority-medium-ink);
+  --priority-bg: var(--priority-medium-bg);
+  --priority-line: var(--priority-medium-line);
+}
+
+.priority--low,
+[data-priority="low" i] {
+  --priority-ink: var(--priority-low-ink);
+  --priority-bg: var(--priority-low-bg);
+  --priority-line: var(--priority-low-line);
+}
+
+/* Optional summary and loading/error content. */
+.dashboard__summary,
+.dashboard__notice,
+.loading-state,
+.error-state {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+.error-state {
+  border-color: #e6c1bd;
+  background: #fff7f5;
+  color: #793b35;
+}
+
+@media (min-width: 68rem) {
+  .dashboard {
+    gap: 1.35rem;
+  }
+
+  .project-grid,
+  .projects-grid,
+  .project-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .dashboard {
+    width: min(100% - 2rem, 34rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    padding-block: 1.65rem 2.5rem;
+  }
+
+  .page-header {
+    width: min(100% - 2rem, 34rem);
+    padding-top: 1.65rem;
+  }
+
+  .project-grid,
+  .projects-grid,
+  .project-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .project-card {
+    gap: 0.95rem;
+    border-radius: 0.8rem;
+  }
+
+  .project-card__header {
+    flex-wrap: wrap;
+  }
+
+  .project-card__footer {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .project-card,
+  .status-badge,
+  [data-status],
+  .priority,
+  [data-priority] {
+    border: 1px solid CanvasText;
+  }
+
+  :focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

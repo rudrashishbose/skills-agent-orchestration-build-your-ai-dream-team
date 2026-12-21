@@ -1,0 +1,39 @@
+{
+  "projects": [
+    {
+      "name": "Website Refresh",
+      "owner": "Maya Chen",
+      "status": "Active",
+      "recentActivity": "Finalized the responsive homepage mockups.",
+      "priority": "High"
+    },
+    {
+      "name": "Customer Insights",
+      "owner": "Jordan Lee",
+      "status": "At Risk",
+      "recentActivity": "Waiting on the latest survey data review.",
+      "priority": "High"
+    },
+    {
+      "name": "Mobile App Launch",
+      "owner": "Priya Shah",
+      "status": "Planning",
+      "recentActivity": "Completed the release readiness checklist.",
+      "priority": "Medium"
+    },
+    {
+      "name": "Data Migration",
+      "owner": "Alex Rivera",
+      "status": "Active",
+      "recentActivity": "Validated the first batch of migrated records.",
+      "priority": "Medium"
+    },
+    {
+      "name": "Team Handbook",
+      "owner": "Sam Wilson",
+      "status": "Planning",
+      "recentActivity": "Added draft guidance for onboarding.",
+      "priority": "Low"
+    }
+  ]
+}
